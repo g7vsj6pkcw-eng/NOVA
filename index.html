@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131b"><meta name="description" content="Nova Messaging — a modern messaging app concept">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NOVA"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./app-icon.png" type="image/png"><link rel="apple-touch-icon" href="./app-icon.png"><link rel="stylesheet" href="./styles.css">
+<title>Nova Messaging</title>
+</head>
+<body>
+<div id="app" class="app-shell">
+  <header class="topbar"><a class="brand" href="#" aria-label="Nova home"><img class="brand-mark" src="./app-icon.png" alt=""><span>NOVA</span></a><span id="accountLabel" class="account-label">Demo mode</span><button id="profileButton" class="avatar" aria-label="Profile">Y</button></header>
+  <main>
+    <section id="welcomeScreen" class="auth-screen">
+      <img class="welcome-icon" src="./app-icon.png" alt="NOVA app icon">
+      <div class="eyebrow">A NEW WAY TO CONNECT</div><h1>Welcome to <span>Nova.</span></h1>
+      <p>A personal space for chats, statuses, and moments you create together.</p>
+      <div class="auth-card">
+        <h2>Create account / Sign in</h2>
+        <label>Country code<select id="countryCode"><option value="+972">Israel (+972)</option><option value="+1">United States (+1)</option><option value="+44">United Kingdom (+44)</option><option value="+49">Germany (+49)</option><option value="+33">France (+33)</option></select></label>
+        <label>Phone number<input id="phoneNumber" type="tel" inputmode="tel" autocomplete="off" placeholder="Demo only — do not enter a real number" maxlength="18"></label>
+        <p class="helper">This demo does not send an SMS and does not save a phone number. Please do not enter a real number.</p>
+        <button id="demoContinue" class="primary-button full">Continue to demo</button>
+      </div>
+      <button id="skipAuth" class="text-button">Enter demo without a phone number</button>
+      <button id="installApp" class="secondary-button full">Install NOVA on this device</button>
+    </section>
+    <section id="tutorialScreen" class="tutorial-screen" hidden>
+      <div class="tutorial-top"><span class="eyebrow">NOVA QUICK TOUR</span><span id="tutorialCounter">1 / 5</span></div>
+      <div class="progress-track"><span id="tutorialProgress"></span></div>
+      <div class="tutorial-content">
+        <div class="tutorial-visual"><div class="mock-phone">
+          <div class="mock-top"><span class="mock-dot"></span><b>NOVA</b><span>•••</span></div>
+          <div class="mock-search">⌕ Search</div>
+          <div class="mock-row"><i>D</i><span><b>Daniel</b><small>Hey, how are you?</small></span><em>12:42</em></div>
+          <div class="mock-row"><i class="lav">M</i><span><b>Mia</b><small>I sent you a photo</small></span><em>Yesterday</em></div>
+          <div class="mock-nav"><span>Chats</span><span class="highlight">Status</span><span>Together</span></div>
+          <div class="callout" id="tutorialCallout">Your statuses live here</div>
+        </div></div>
+        <div class="tutorial-copy"><div class="eyebrow" id="tutorialEyebrow">GET STARTED</div><h1 id="tutorialTitle">Your chats</h1><p id="tutorialDescription">All your chats in one place, with quick access to the people you added.</p></div>
+      </div>
+      <div class="tutorial-controls"><button id="tutorialBack" class="secondary-button">← Back</button><button id="tutorialNext" class="primary-button">Next →</button></div>
+      <button id="tutorialSkip" class="text-button">Skip the guide</button>
+    </section>
+    <section id="mainApp" hidden>
+      <div class="hero"><div class="eyebrow">YOUR SPACE, YOUR PEOPLE</div><h1>Everything starts with a <span>conversation.</span></h1><p>Messages, shared spaces, and moments created together.</p></div>
+      <nav class="tabs" aria-label="Main sections"><button class="tab active" data-tab="chats">Chats</button><button class="tab" data-tab="status">Status</button><button class="tab" data-tab="together">Together</button><button class="tab" data-tab="contacts">Contacts</button></nav>
+      <section id="chatsPanel" class="panel">
+        <div class="section-heading"><div><span class="eyebrow">MESSAGES</span><h2>Your chats</h2></div><button class="round-action" id="newChat" aria-label="New chat">＋</button></div>
+        <div id="chatList"></div>
+      </section>
+      <section id="statusPanel" class="panel" hidden>
+        <div class="section-heading"><div><span class="eyebrow">STATUS</span><h2>Your statuses</h2></div><button class="primary-button" id="newStatus">＋ Post</button></div>
+        <div class="status-row"><div class="status-ring"><span>You</span></div><div class="status-intro"><strong>My Status</strong><span>Personal statuses stay completely separate</span></div></div>
+        <div id="personalStatusList" class="personal-status-list"></div>
+        <div class="section-heading compact"><div><span class="eyebrow">SHARED STATUS</span><h2>Shared spaces</h2></div><button class="text-button" id="createSpace">＋ Create</button></div>
+        <div id="spacesList" class="spaces-list"></div>
+        <div class="notice">In a shared space, up to four approved participants including the creator post in the same place. Every post shows who shared it.</div>
+      </section>
+      <section id="togetherPanel" class="panel" hidden>
+        <div class="section-heading"><div><span class="eyebrow">TOGETHER</span><h2>Shared experiences</h2></div></div>
+        <article class="feature-card"><div class="feature-icon">♫</div><div class="feature-copy"><strong>Listening Together</strong><p>Send a demo request to listen to music together. It starts only after the other person approves.</p><span class="pill" id="listeningState">Demo ready</span><div class="feature-actions"><button class="secondary-button" id="listeningRequest">Send request</button><button class="primary-button" id="listeningApprove" hidden>Approve</button><button class="secondary-button" id="listeningPlay" hidden>▶ Play demo</button></div></div></article>
+        <article class="feature-card"><div class="feature-icon">◌</div><div class="feature-copy"><strong>Living Chats</strong><p>An interactive chat mode you can turn on or off.</p><span class="pill" id="livingState">Off</span><div class="feature-actions"><button class="secondary-button" id="livingToggle" aria-pressed="false">Turn on</button></div><div id="livingPreview" class="living-preview" hidden><span></span><span></span><span></span></div></div></article>
+      </section>
+      <section id="contactsPanel" class="panel" hidden>
+        <div class="section-heading"><div><span class="eyebrow">CONTACTS</span><h2>Contacts</h2></div><button class="primary-button" id="addContact">＋ Add</button></div>
+        <div id="contactsList"></div>
+        <div class="notice">This demo uses display names and usernames only. Real phone sign-in and invitations will be added later with Firebase Authentication.</div>
+      </section>
+    </section>
+  </main>
+  <footer>Nova concept · Prototype only</footer>
+</div>
+<dialog id="spaceDialog"><form id="spaceForm">
+  <div class="dialog-head"><div><span class="eyebrow">SHARED STATUS</span><h2>Create a shared space</h2></div><button type="button" class="close-button" data-close="spaceDialog" aria-label="Close">×</button></div>
+  <label>Space name<input id="spaceName" maxlength="32" placeholder="For example: Our friends" required></label>
+  <label>Invite up to three people<input id="spaceMembers" placeholder="Demo names, separated by commas"></label>
+  <p class="helper">Demo invitations only. Each invited person must approve before they can view or post. Maximum four participants including you.</p><button class="primary-button full">Create demo space</button>
+</form></dialog>
+<dialog id="postDialog"><form id="postForm">
+  <div class="dialog-head"><div><span class="eyebrow">NEW MOMENT</span><h2>Post to this space</h2></div><button type="button" class="close-button" data-close="postDialog" aria-label="Close">×</button></div>
+  <label>Posting as<select id="authorName" required></select></label>
+  <label>Photo or short video<input id="mediaFile" type="file" accept="image/*,video/*"></label>
+  <label>Caption<input id="postCaption" maxlength="100" placeholder="What would you like to share?"></label>
+  <p class="helper">Only approved participants can post. The file is previewed temporarily in this browser and is not uploaded or saved permanently.</p><button class="primary-button full">Add demo post</button>
+</form></dialog>
+<dialog id="personalStatusDialog"><form id="personalStatusForm">
+  <div class="dialog-head"><div><span class="eyebrow">MY STATUS</span><h2>Post a personal status</h2></div><button type="button" class="close-button" data-close="personalStatusDialog" aria-label="Close">×</button></div>
+  <label>Photo or short video<input id="personalMediaFile" type="file" accept="image/*,video/*"></label>
+  <label>Caption<input id="personalCaption" maxlength="100" placeholder="Share a moment"></label>
+  <p class="helper">This stays in My Status and is separate from every Shared Status space. Demo media is not uploaded.</p><button class="primary-button full">Add personal status</button>
+</form></dialog>
+<dialog id="viewDialog">
+  <div class="dialog-head"><div><span class="eyebrow">SHARED STATUS</span><h2 id="viewTitle">Space</h2></div><button type="button" class="close-button" data-close="viewDialog" aria-label="Close">×</button></div>
+  <div id="participantsBox" class="participants-box"></div><div id="postsFeed" class="posts-feed"></div>
+  <button class="primary-button full" id="addPost">＋ Add post</button><button class="text-button full danger" id="leaveSpace">Leave this space</button>
+</dialog>
+<dialog id="contactDialog"><form id="contactForm">
+  <div class="dialog-head"><div><span class="eyebrow">CONTACTS</span><h2>Add a demo contact</h2></div><button type="button" class="close-button" data-close="contactDialog" aria-label="Close">×</button></div>
+  <label>Display name<input id="contactName" maxlength="32" required placeholder="Contact name"></label>
+  <label>Demo username<input id="contactUsername" maxlength="32" required placeholder="@username"></label>
+  <p class="helper">Do not enter a real phone number. Demo contacts stay only in this page's memory.</p><button class="primary-button full">Add demo contact</button>
+</form></dialog>
+<dialog id="chatDialog">
+  <div class="dialog-head"><div><span class="eyebrow">CHAT</span><h2 id="chatTitle">Chat</h2></div><button type="button" class="close-button" data-close="chatDialog" aria-label="Close">×</button></div>
+  <div id="chatMessages" class="chat-messages"></div>
+  <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="300" placeholder="Message…" autocomplete="off"><button class="primary-button">Send</button></form>
+  <p class="helper">Demo messages stay only in this page's memory.</p>
+</dialog>
+<dialog id="profileDialog">
+  <div class="dialog-head"><div><span class="eyebrow">PROFILE</span><h2>Your demo profile</h2></div><button type="button" class="close-button" data-close="profileDialog" aria-label="Close">×</button></div>
+  <div class="profile-preview"><img src="./app-icon.png" alt=""><div><strong>You</strong><span>@you · Demo mode</span></div></div>
+  <button class="secondary-button full" id="installAppProfile">Install NOVA on this device</button>
+</dialog>
+<dialog id="installDialog">
+  <div class="dialog-head"><div><span class="eyebrow">INSTALL</span><h2>Add NOVA to your home screen</h2></div><button type="button" class="close-button" data-close="installDialog" aria-label="Close">×</button></div>
+  <p class="helper install-copy">On iPhone or iPad, open NOVA in Safari, tap Share, then choose “Add to Home Screen”. On Android or desktop Chrome, use the browser menu and choose “Install app” when it is available.</p>
+</dialog>
+<script src="./app.js"></script>
+</body></html>
