@@ -1,0 +1,48 @@
+name: Publish approved version
+
+# Manual only: publishing happens only after Elia approves a saved version.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Approved version tag to publish, for example v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the approved version
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.version }}
+
+      - name: Stage only the public website files
+        run: |
+          mkdir -p dist
+          cp index.html styles.css app.js manifest.webmanifest icon.svg app-icon.png sw.js dist/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the public website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy the approved version
+        id: deployment
+        uses: actions/deploy-pages@v4

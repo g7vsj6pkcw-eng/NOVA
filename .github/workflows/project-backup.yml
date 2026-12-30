@@ -1,0 +1,31 @@
+name: Project backup
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the saved project version
+        uses: actions/checkout@v4
+
+      - name: Create a ZIP backup of the project files
+        run: |
+          mkdir -p backup
+          zip -r "backup/NOVA-${GITHUB_SHA}.zip" . \
+            -x '.git/*' 'backup/*'
+
+      - name: Save the ZIP backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-backup-${{ github.sha }}
+          path: backup/NOVA-${{ github.sha }}.zip
+          retention-days: 90
+          if-no-files-found: error
