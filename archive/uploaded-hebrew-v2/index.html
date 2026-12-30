@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131b"><meta name="description" content="Nova Messaging — messaging app concept">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+<title>Nova Messaging</title>
+</head>
+<body>
+<div id="app" class="app-shell">
+  <header class="topbar"><a class="brand" href="#" aria-label="Nova home"><span class="brand-mark">N</span><span>NOVA</span></a><span id="accountLabel" class="account-label">מצב הדגמה</span><button id="profileButton" class="avatar" aria-label="פרופיל">N</button></header>
+
+  <main>
+    <section id="welcomeScreen" class="auth-screen">
+      <div class="eyebrow">A NEW WAY TO CONNECT</div><h1>ברוכים הבאים ל־<span>Nova.</span></h1>
+      <p>מרחב אישי לשיחות, סטטוסים ורגעים משותפים.</p>
+      <div class="auth-card">
+        <h2>יצירת חשבון / כניסה</h2>
+        <label>קידומת מדינה
+          <select id="countryCode"><option value="+972">ישראל ‎(+972)</option><option value="+1">ארה״ב ‎(+1)</option><option value="+44">בריטניה ‎(+44)</option><option value="+49">גרמניה ‎(+49)</option><option value="+33">צרפת ‎(+33)</option></select>
+        </label>
+        <label>מספר טלפון<input id="phoneNumber" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="מספר טלפון" maxlength="18"></label>
+        <p class="helper">בגרסה הזאת לא נשלח SMS ולא נשמר מספר הטלפון. זהו מסך המחשה בלבד. אין להזין מספר אמיתי.</p>
+        <button id="demoContinue" class="primary-button full">המשך להדגמה</button>
+      </div>
+      <button id="skipAuth" class="text-button">כניסה להדגמה בלי מספר טלפון</button>
+    </section>
+
+    <section id="tutorialScreen" class="tutorial-screen" hidden>
+      <div class="tutorial-top"><span class="eyebrow">NOVA QUICK TOUR</span><span id="tutorialCounter">1 / 5</span></div>
+      <div class="progress-track"><span id="tutorialProgress"></span></div>
+      <div class="tutorial-content">
+        <div class="tutorial-visual" id="tutorialVisual">
+          <div class="mock-phone">
+            <div class="mock-top"><span class="mock-dot"></span><b>NOVA</b><span>•••</span></div>
+            <div class="mock-search">⌕ חיפוש</div>
+            <div class="mock-row"><i>ד</i><span><b>דניאל</b><small>היי, מה נשמע?</small></span><em>12:42</em></div>
+            <div class="mock-row"><i class="lav">מ</i><span><b>מיה</b><small>שלחתי לך תמונה</small></span><em>אתמול</em></div>
+            <div class="mock-nav"><span>שיחות</span><span class="highlight">סטטוסים</span><span>ביחד</span></div>
+            <div class="callout" id="tutorialCallout">כאן נמצאים הסטטוסים</div>
+          </div>
+        </div>
+        <div class="tutorial-copy"><div class="eyebrow" id="tutorialEyebrow">GET STARTED</div><h1 id="tutorialTitle">השיחות שלך</h1><p id="tutorialDescription">כל השיחות שלך במקום אחד, עם גישה מהירה לאנשים שהוספת.</p></div>
+      </div>
+      <div class="tutorial-controls"><button id="tutorialBack" class="secondary-button">← אחורה</button><button id="tutorialNext" class="primary-button">קדימה →</button></div>
+      <button id="tutorialSkip" class="text-button">דלג על המדריך</button>
+    </section>
+
+    <section id="mainApp" hidden>
+      <div class="hero"><div class="eyebrow">YOUR SPACE, YOUR PEOPLE</div><h1>הכול מתחיל <span>בשיחה.</span></h1><p>הודעות, מרחבים משותפים ורגעים שנוצרים ביחד.</p></div>
+      <nav class="tabs"><button class="tab active" data-tab="chats">שיחות</button><button class="tab" data-tab="status">סטטוסים</button><button class="tab" data-tab="together">ביחד</button><button class="tab" data-tab="contacts">אנשי קשר</button></nav>
+      <section id="chatsPanel" class="panel">
+        <div class="section-heading"><div><span class="eyebrow">MESSAGES</span><h2>השיחות שלך</h2></div><button class="round-action" id="newChat" aria-label="שיחה חדשה">＋</button></div>
+        <div id="chatList"><div class="empty-state">עדיין אין שיחות. הוסף איש קשר כדי להתחיל.</div></div>
+      </section>
+      <section id="statusPanel" class="panel" hidden>
+        <div class="section-heading"><div><span class="eyebrow">STATUS</span><h2>הסטטוסים שלך</h2></div><button class="primary-button" id="newStatus">＋ פרסום</button></div>
+        <div class="status-row"><div class="status-ring"><span>אתה</span></div><div class="status-intro"><strong>הסטטוס שלי</strong><span>הסטטוסים האישיים נשארים נפרדים</span></div></div>
+        <div class="section-heading compact"><div><span class="eyebrow">SHARED STATUS</span><h2>מרחבים משותפים</h2></div><button class="text-button" id="createSpace">＋ יצירה</button></div>
+        <div id="spacesList" class="spaces-list"></div>
+        <div class="notice">במרחב משותף, עד ארבעה משתתפים כולל היוצר מפרסמים באותו מקום. כל פרסום מציג מי העלה אותו.</div>
+      </section>
+      <section id="togetherPanel" class="panel" hidden>
+        <div class="section-heading"><div><span class="eyebrow">TOGETHER</span><h2>חוויות משותפות</h2></div></div>
+        <article class="feature-card"><div class="feature-icon">♫</div><div><strong>Listening Together</strong><p>בקשת האזנה משותפת למוזיקה, רק לאחר אישור המשתתף השני.</p><span class="pill">רעיון לתכנון — לא פעיל</span></div></article>
+        <article class="feature-card"><div class="feature-icon">◌</div><div><strong>Living Chats</strong><p>מצב שיחה אינטראקטיבי שאפשר להפעיל או לכבות.</p><span class="pill">רעיון לתכנון — לא פעיל</span></div></article>
+      </section>
+      <section id="contactsPanel" class="panel" hidden>
+        <div class="section-heading"><div><span class="eyebrow">CONTACTS</span><h2>אנשי קשר</h2></div><button class="primary-button" id="addContact">＋ הוספה</button></div>
+        <div id="contactsList"><div class="empty-state">עדיין לא הוספת אנשי קשר.</div></div>
+        <div class="notice">בגרסה האמיתית אפשר יהיה להוסיף אנשים לפי מספר טלפון. כרגע אין חיפוש משתמשים ואין שליחת הזמנות אמיתיות.</div>
+      </section>
+    </section>
+  </main>
+  <footer>Nova concept · Prototype only</footer>
+</div>
+
+<dialog id="spaceDialog"><form id="spaceForm">
+  <div class="dialog-head"><div><span class="eyebrow">SHARED STATUS</span><h2>יצירת מרחב משותף</h2></div><button type="button" class="close-button" data-close="spaceDialog">×</button></div>
+  <label>שם המרחב<input id="spaceName" maxlength="32" placeholder="למשל: החברים שלנו" required></label>
+  <label>שמות משתתפים לדוגמה<input id="spaceMembers" placeholder="עד שלושה שמות, מופרדים בפסיקים"></label>
+  <p class="helper">שמות הדגמה בלבד. אין הזמנות אמיתיות. המרחב מוגבל לארבעה משתתפים כולל היוצר.</p><button class="primary-button full">יצירת מרחב הדגמה</button>
+</form></dialog>
+
+<dialog id="postDialog"><form id="postForm">
+  <div class="dialog-head"><div><span class="eyebrow">NEW MOMENT</span><h2>פרסום למרחב</h2></div><button type="button" class="close-button" data-close="postDialog">×</button></div>
+  <label>שם המפרסם<input id="authorName" maxlength="24" value="אתה" required></label>
+  <label>תמונה או סרטון קצר<input id="mediaFile" type="file" accept="image/*,video/*"></label>
+  <label>כיתוב<input id="postCaption" maxlength="100" placeholder="מה תרצה לשתף?"></label>
+  <p class="helper">הקובץ מוצג זמנית בדפדפן בלבד. הוא לא מועלה לשרת ולא נשמר באופן קבוע.</p><button class="primary-button full">הוספת פרסום להדגמה</button>
+</form></dialog>
+
+<dialog id="viewDialog"><div class="dialog-head"><div><span class="eyebrow">SHARED STATUS</span><h2 id="viewTitle">מרחב</h2></div><button type="button" class="close-button" data-close="viewDialog">×</button></div><div id="postsFeed" class="posts-feed"></div><button class="primary-button full" id="addPost">＋ הוספת פרסום</button></dialog>
+
+<dialog id="contactDialog"><form id="contactForm">
+  <div class="dialog-head"><div><span class="eyebrow">CONTACTS</span><h2>הוספת איש קשר להדגמה</h2></div><button type="button" class="close-button" data-close="contactDialog">×</button></div>
+  <label>שם לתצוגה<input id="contactName" maxlength="32" required placeholder="שם איש הקשר"></label>
+  <label>מספר טלפון לדוגמה<input id="contactPhone" type="tel" inputmode="tel" required placeholder="לא מספר אמיתי"></label>
+  <p class="helper">אין להזין מספר אמיתי. בגרסה זו הנתונים נשארים בזיכרון של הדף בלבד.</p><button class="primary-button full">הוספה להדגמה</button>
+</form></dialog>
+
+<script src="./app.js"></script>
+</body></html>
